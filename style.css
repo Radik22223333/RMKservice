@@ -49,14 +49,27 @@ body {
 .logo {
     display: flex;
     align-items: center;
+    gap: 12px;
+    text-decoration: none;
 }
 
 .logo img {
-    height: 50px; /* Ограничиваем высоту логотипа в шапке */
-    width: auto;
+    height: 48px;
+    width: 48px;
     object-fit: contain;
-    border-radius: 50%; /* Так как логотип круглый */
-    box-shadow: 0 0 15px rgba(0, 210, 255, 0.3); /* Легкое неоновое свечение */
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+}
+
+.logo-text {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.logo-text span {
+    color: var(--primary-color);
 }
 
 .nav-links {
