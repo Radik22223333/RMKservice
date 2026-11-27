@@ -1,89 +1,221 @@
-// Мобильное меню
+// ==========================================================================
+// RMK SERVICE — INTERACTIVE SCRIPTS & CALCULATOR
+// ==========================================================================
+
+// 1. Mobile Menu Toggle
 const mobileNav = document.getElementById('mobileNav');
 const mobileMenuBtn = document.querySelector('.mobile-menu-btn i');
 
 function toggleMobileMenu() {
     mobileNav.classList.toggle('active');
-    
-    // Меняем иконку гамбургера на крестик
     if (mobileNav.classList.contains('active')) {
-        mobileMenuBtn.classList.remove('fa-bars');
+        mobileMenuBtn.classList.remove('fa-bars-staggered');
         mobileMenuBtn.classList.add('fa-xmark');
     } else {
         mobileMenuBtn.classList.remove('fa-xmark');
-        mobileMenuBtn.classList.add('fa-bars');
+        mobileMenuBtn.classList.add('fa-bars-staggered');
     }
 }
 
-// Модальное окно записи
-const modal = document.getElementById('bookingModal');
-
-function openModal() {
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden'; // Запрещаем прокрутку страницы под окном
-}
-
-function closeModal() {
-    modal.classList.remove('active');
-    document.body.style.overflow = ''; // Возвращаем прокрутку
-}
-
-// Закрытие модального окна по клику вне его области (на затемненный фон)
-modal.addEventListener('click', function(e) {
-    if (e.target === modal) {
-        closeModal();
+// 2. Header Scroll Effect
+window.addEventListener('scroll', () => {
+    const header = document.getElementById('header');
+    if (window.scrollY > 40) {
+        header.style.background = 'rgba(7, 9, 14, 0.96)';
+        header.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.5)';
+    } else {
+        header.style.background = 'rgba(7, 9, 14, 0.85)';
+        header.style.boxShadow = 'none';
     }
 });
 
-// Обработка формы
-function submitForm(e) {
-    e.preventDefault();
-    
-    // Здесь мы собираем данные
-    const name = document.getElementById('name').value;
-    const phone = document.getElementById('phone').value;
-    const car = document.getElementById('car').value;
-    
-    // Эмуляция успешной отправки
-    const btn = e.target.querySelector('button');
-    const originalText = btn.textContent;
-    
-    btn.textContent = 'Отправка...';
-    btn.disabled = true;
-    
-    setTimeout(() => {
-        btn.textContent = 'Заявка отправлена!';
-        btn.style.backgroundColor = '#4CAF50'; // Зеленый цвет успеха
-        
-        // Очищаем форму и закрываем через секунду
-        setTimeout(() => {
-            e.target.reset();
-            closeModal();
-            // Возвращаем кнопку в исходное состояние
-            btn.textContent = originalText;
-            btn.style.backgroundColor = '';
-            btn.disabled = false;
-        }, 1500);
-        
-    }, 1000);
-}
-
-// Плавная прокрутка при клике на меню (с учетом фиксированной шапки)
+// 3. Smooth Scroll with Header Offset
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        
+    anchor.addEventListener('click', function(e) {
         const targetId = this.getAttribute('href');
-        const targetElement = document.querySelector(targetId);
+        if (targetId === '#') return;
         
+        const targetElement = document.querySelector(targetId);
         if (targetElement) {
-            const headerHeight = document.querySelector('.header').offsetHeight;
-            const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+            e.preventDefault();
+            const headerHeight = document.getElementById('header').offsetHeight;
+            const topPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
             
             window.scrollTo({
-                top: targetPosition,
+                top: topPosition,
                 behavior: 'smooth'
             });
         }
     });
 });
+
+// 4. Interactive Cost Calculator
+function calculateTotal() {
+    const carTypeRadio = document.querySelector('input[name="carType"]:checked');
+    const multiplier = carTypeRadio ? parseFloat(carTypeRadio.value) : 1.0;
+    
+    let baseSum = 0;
+    document.querySelectorAll('.calc-service:checked').forEach(cb => {
+        baseSum += parseFloat(cb.value);
+    });
+
+    const totalBeforeDiscount = Math.round(baseSum * multiplier);
+    const finalPrice = Math.round(totalBeforeDiscount * 0.9); // 10% discount
+
+    const oldPriceEl = document.getElementById('calcOldPrice');
+    const currentPriceEl = document.getElementById('calcCurrentPrice');
+
+    if (oldPriceEl && currentPriceEl) {
+        oldPriceEl.textContent = totalBeforeDiscount.toLocaleString('ru-RU') + ' ₽';
+        currentPriceEl.textContent = finalPrice.toLocaleString('ru-RU') + ' ₽';
+    }
+    
+    return {
+        total: finalPrice,
+        beforeDiscount: totalBeforeDiscount
+    };
+}
+
+// Initial calculation on load
+document.addEventListener('DOMContentLoaded', () => {
+    calculateTotal();
+    initPhoneMasks();
+});
+
+// 5. Universal Modal Manager
+const modal = document.getElementById('bookingModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const modalServiceType = document.getElementById('modalServiceType');
+
+function openModal(serviceTitle = 'Запись на сервис') {
+    if (modalTitle) modalTitle.textContent = serviceTitle;
+    if (modalServiceType) modalServiceType.value = serviceTitle;
+    if (modalDesc) {
+        modalDesc.textContent = `Заполните форму для услуги «${serviceTitle}». Мастер свяжется с вами в течение 5 минут.`;
+    }
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function openModalWithCalc() {
+    const calcResult = calculateTotal();
+    const serviceName = `Расчет калькулятора (~${calcResult.total.toLocaleString('ru-RU')} ₽)`;
+    openModal(serviceName);
+}
+
+function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+// Close on background click
+if (modal) {
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+}
+
+// Close on Escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// 6. Pricing Tabs Switching
+function switchPriceTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+
+    const activeTab = document.getElementById(tabId);
+    if (activeTab) activeTab.classList.add('active');
+
+    // Set button active
+    const clickedBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick').includes(tabId));
+    if (clickedBtn) clickedBtn.classList.add('active');
+}
+
+// 7. FAQ Accordion Toggle
+function toggleFaq(item) {
+    const isActive = item.classList.contains('active');
+    // Close all other items
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+    if (!isActive) {
+        item.classList.add('active');
+    }
+}
+
+// 8. Toast Notifications
+function showToast(title = 'Заявка принята!', msg = 'Мастер свяжется с вами в течение 5 минут.') {
+    const toast = document.getElementById('toastNotification');
+    if (!toast) return;
+
+    toast.querySelector('.toast-title').textContent = title;
+    toast.querySelector('.toast-msg').textContent = msg;
+
+    toast.classList.add('show');
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 4500);
+}
+
+// 9. Phone Input Masking Helper (+7 (XXX) XXX-XX-XX)
+function initPhoneMasks() {
+    const phoneInputs = document.querySelectorAll('input[type="tel"]');
+    phoneInputs.forEach(input => {
+        input.addEventListener('input', function(e) {
+            let val = input.value.replace(/\D/g, '');
+            if (val.startsWith('7') || val.startsWith('8')) val = val.substring(1);
+            if (val.length > 10) val = val.substring(0, 10);
+            
+            let formatted = '+7 ';
+            if (val.length > 0) formatted += '(' + val.substring(0, 3);
+            if (val.length >= 3) formatted += ') ' + val.substring(3, 6);
+            if (val.length >= 6) formatted += '-' + val.substring(6, 8);
+            if (val.length >= 8) formatted += '-' + val.substring(8, 10);
+
+            input.value = val.length ? formatted : '';
+        });
+    });
+}
+
+// 10. Form Submissions
+function handleFormSubmitGeneric(e, formId) {
+    e.preventDefault();
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalContent = submitBtn.innerHTML;
+
+    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Отправка...</span>';
+    submitBtn.disabled = true;
+
+    setTimeout(() => {
+        submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Успешно!</span>';
+        submitBtn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+
+        showToast('Заявка успешно отправлена!', 'Мастер RMK Service перезвонит в течение 5 минут.');
+
+        setTimeout(() => {
+            form.reset();
+            submitBtn.innerHTML = originalContent;
+            submitBtn.style.background = '';
+            submitBtn.disabled = false;
+            if (modal.classList.contains('active')) {
+                closeModal();
+            }
+        }, 1600);
+    }, 900);
+}
+
+function handleQuickSubmit(e) {
+    handleFormSubmitGeneric(e, 'heroQuickForm');
+}
+
+function handleMainSubmit(e) {
+    handleFormSubmitGeneric(e, 'contactForm');
+}
+
+function handleModalSubmit(e) {
+    handleFormSubmitGeneric(e, 'modalForm');
+}

@@ -3,189 +3,1023 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apex Auto Service | Профессиональный Автосервис</title>
-    <!-- Google Fonts: Montserrat -->
+    <title>RMK Service | Профессиональный Автосервис и Ремонт Автомобилей</title>
+    <meta name="description" content="Автосервис RMK Service: качественный ремонт, диагностика и ТО автомобилей в Москве. Честные цены, дилерское оборудование, официальная гарантия 1 год.">
+    
+    <!-- Google Fonts: Montserrat & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6 Pro/Free Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="header">
-        <div class="container nav-wrapper">
-            <a href="#" class="logo"><img src="logo.svg" alt="Apex Auto Service"> <span class="logo-text">APEX<span>AUTO</span></span></a>
-            <nav class="nav-links">
-                <a href="#services">Услуги</a>
-                <a href="#advantages">Преимущества</a>
-                <a href="#pricing">Цены</a>
-                <a href="#contact">Контакты</a>
-            </nav>
-            <button class="btn-primary" onclick="openModal()">Записаться</button>
-            <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
-                <i class="fa-solid fa-bars"></i>
+    <!-- Top Alert / Promotion Bar -->
+    <div class="top-announcement">
+        <div class="container announcement-content">
+            <span class="badge-accent">АКЦИЯ</span>
+            <p>Бесплатная диагностика подвески при любом ремонте до конца месяца! <a href="#calculator">Рассчитать скидку &rarr;</a></p>
+            <div class="status-indicator">
+                <span class="pulse-dot"></span> Сейчас открыты до 21:00
             </div>
         </div>
-        <!-- Мобильное меню -->
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="header" id="header">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <img src="logo.svg" alt="RMK Service Логотип" class="logo-img">
+                <div class="logo-title">
+                    <span class="brand-name">RMK <span>SERVICE</span></span>
+                    <span class="brand-sub">АВТОТЕХЦЕНТР</span>
+                </div>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#services"><i class="fa-solid fa-wrench"></i> Услуги</a>
+                <a href="#calculator"><i class="fa-solid fa-calculator"></i> Калькулятор</a>
+                <a href="#advantages"><i class="fa-solid fa-shield-check"></i> Преимущества</a>
+                <a href="#pricing"><i class="fa-solid fa-tag"></i> Цены</a>
+                <a href="#reviews"><i class="fa-solid fa-star"></i> Отзывы</a>
+                <a href="#contact"><i class="fa-solid fa-location-dot"></i> Контакты</a>
+            </nav>
+
+            <div class="header-cta-group">
+                <a href="tel:+79990000000" class="header-phone">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <div>
+                        <span class="phone-num">+7 (999) 000-00-00</span>
+                        <span class="phone-hint">Консультация мастера</span>
+                    </div>
+                </a>
+                <button class="btn-primary glow-btn" onclick="openModal('Быстрая онлайн-запись')">
+                    <span>Записаться онлайн</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Hamburger Button -->
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Меню">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
         <div class="mobile-nav" id="mobileNav">
-            <a href="#services" onclick="toggleMobileMenu()">Услуги</a>
-            <a href="#advantages" onclick="toggleMobileMenu()">Преимущества</a>
-            <a href="#pricing" onclick="toggleMobileMenu()">Цены</a>
-            <a href="#contact" onclick="toggleMobileMenu()">Контакты</a>
+            <a href="#services" onclick="toggleMobileMenu()"><i class="fa-solid fa-wrench"></i> Наши услуги</a>
+            <a href="#calculator" onclick="toggleMobileMenu()"><i class="fa-solid fa-calculator"></i> Экспресс-расчет стоимости</a>
+            <a href="#advantages" onclick="toggleMobileMenu()"><i class="fa-solid fa-shield-halved"></i> Преимущества RMK</a>
+            <a href="#pricing" onclick="toggleMobileMenu()"><i class="fa-solid fa-tags"></i> Прайс-лист на работы</a>
+            <a href="#reviews" onclick="toggleMobileMenu()"><i class="fa-solid fa-star"></i> Отзывы клиентов</a>
+            <a href="#contact" onclick="toggleMobileMenu()"><i class="fa-solid fa-location-dot"></i> Контакты и адрес</a>
+            <div class="mobile-nav-cta">
+                <button class="btn-primary" onclick="toggleMobileMenu(); openModal('Запись из меню')">Записаться на ремонт</button>
+                <a href="tel:+79990000000" class="btn-outline"><i class="fa-solid fa-phone"></i> +7 (999) 000-00-00</a>
+            </div>
         </div>
     </header>
 
     <main>
         <!-- Hero Section -->
         <section class="hero">
-            <div class="hero-overlay"></div>
-            <div class="container hero-content">
-                <h1 class="hero-brand">APEX <span>AUTO</span></h1>
-                <h2 class="hero-subtitle">Надежный ремонт вашего автомобиля</h2>
-                <p>Профессиональный подход. Мы чиним то, за что другие даже не берутся. Гарантия на работы, честные цены и современное оборудование.</p>
-                <div class="hero-actions">
-                    <button class="btn-primary btn-large" onclick="openModal()">Записаться на диагностику</button>
-                    <a href="#services" class="btn-outline btn-large">Наши услуги</a>
+            <div class="hero-bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+            </div>
+            
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-chip">
+                        <i class="fa-solid fa-certificate"></i> Честный автосервис без скрытых переплат
+                    </div>
+                    <h1 class="hero-title">
+                        Профессиональный <br>
+                        ремонт авто в <span class="gradient-text">RMK SERVICE</span>
+                    </h1>
+                    <p class="hero-desc">
+                        Точная диагностика за 30 минут, прозрачная смета до начала работ и официальная гарантия 12 месяцев. Берем в работу даже сложные случаи, от которых отказались другие.
+                    </p>
+                    
+                    <div class="hero-actions">
+                        <button class="btn-primary btn-xl glow-btn" onclick="openModal('Диагностика со скидкой 15%')">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span>Записаться со скидкой 15%</span>
+                        </button>
+                        <a href="#calculator" class="btn-outline btn-xl">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span>Рассчитать стоимость</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Stats Bar -->
+                    <div class="trust-stats">
+                        <div class="stat-card">
+                            <span class="stat-number">4.9<i class="fa-solid fa-star stat-star"></i></span>
+                            <span class="stat-label">Рейтинг Яндекс & 2ГИС</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">10+</span>
+                            <span class="stat-label">Лет на рынке</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">7 500+</span>
+                            <span class="stat-label">Отремонтированных авто</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">Месяцев гарантии</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Interactive Quick Booking Card -->
+                <div class="hero-card-wrapper">
+                    <div class="hero-glass-card">
+                        <div class="card-badge">ЭКСПРЕСС-ЗАПИСЬ</div>
+                        <h3>Запись на ремонт в 1 клик</h3>
+                        <p class="card-subtitle">Мастер свяжется в течение 5 минут для консультации</p>
+
+                        <form id="heroQuickForm" onsubmit="handleQuickSubmit(event)">
+                            <div class="input-group">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" id="heroName" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="input-group">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="tel" id="heroPhone" placeholder="+7 (___) ___-__-__" required>
+                            </div>
+                            <div class="input-group">
+                                <i class="fa-solid fa-car"></i>
+                                <input type="text" id="heroCar" placeholder="Марка и модель авто (например, Kia K5)">
+                            </div>
+                            <div class="input-group">
+                                <i class="fa-solid fa-list-check"></i>
+                                <select id="heroService">
+                                    <option value="Компьютерная диагностика">Компьютерная диагностика</option>
+                                    <option value="Техническое обслуживание (ТО)">Техническое обслуживание (ТО)</option>
+                                    <option value="Ремонт подвески / ходовой">Ремонт подвески / ходовой</option>
+                                    <option value="Ремонт двигателя (ДВС)">Ремонт двигателя (ДВС)</option>
+                                    <option value="Тормозная система">Тормозная система</option>
+                                    <option value="Другая проблема">Другая проблема / Нужна консультация</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary btn-block glow-btn">
+                                <span>Забронировать скидку 15%</span>
+                                <i class="fa-solid fa-bolt"></i>
+                            </button>
+                            <p class="privacy-notice">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Services -->
+        <!-- Services Section -->
         <section id="services" class="services">
             <div class="container">
-                <h2 class="section-title">Наши <span>Услуги</span></h2>
-                <div class="grid-cards">
-                    <div class="card">
-                        <i class="fa-solid fa-car-burst"></i>
+                <div class="section-header">
+                    <span class="section-badge">НАШИ УСЛУГИ</span>
+                    <h2 class="section-title">Все виды ремонта <span class="gradient-text">в одном месте</span></h2>
+                    <p class="section-desc">Работаем по дилерским стандартам с гарантией сохранения заводской надежности вашего автомобиля</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon-box">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div class="service-price">от 1 000 ₽</div>
                         <h3>Компьютерная диагностика</h3>
-                        <p>Полное сканирование всех систем автомобиля, чтение и сброс ошибок.</p>
+                        <p>Полное сканирование электронных блоков (ЭБУ), адаптация датчиков, чтение реальных параметров и сброс ошибок дилерскими сканерами.</p>
+                        <ul class="service-features">
+                            <li><i class="fa-solid fa-check"></i> Считывание кодов ошибок</li>
+                            <li><i class="fa-solid fa-check"></i> Проверка датчиков в динамике</li>
+                            <li><i class="fa-solid fa-check"></i> Распечатка диагностического листа</li>
+                        </ul>
+                        <button class="btn-card" onclick="openModal('Компьютерная диагностика')">Записаться <i class="fa-solid fa-arrow-right"></i></button>
                     </div>
-                    <div class="card">
-                        <i class="fa-solid fa-gears"></i>
-                        <h3>Ремонт двигателя</h3>
-                        <p>От замены масла и ремней ГРМ до капитального ремонта ДВС.</p>
+
+                    <div class="service-card featured">
+                        <div class="card-ribbon">ПОПУЛЯРНО</div>
+                        <div class="service-icon-box">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <div class="service-price">от 3 500 ₽</div>
+                        <h3>Ремонт двигателя (ДВС)</h3>
+                        <p>От плановой замены ремней и цепей ГРМ, сальников и маслосъемных колпачков до полноценного капитального ремонта бензиновых и дизельных моторов.</p>
+                        <ul class="service-features">
+                            <li><i class="fa-solid fa-check"></i> Замена ремня и цепи ГРМ</li>
+                            <li><i class="fa-solid fa-check"></i> Эндоскопия цилиндров</li>
+                            <li><i class="fa-solid fa-check"></i> Устранение масложора и стуков</li>
+                        </ul>
+                        <button class="btn-card" onclick="openModal('Ремонт двигателя')">Записаться <i class="fa-solid fa-arrow-right"></i></button>
                     </div>
-                    <div class="card">
-                        <i class="fa-solid fa-car-on"></i>
+
+                    <div class="service-card">
+                        <div class="service-icon-box">
+                            <i class="fa-solid fa-car-tunnel"></i>
+                        </div>
+                        <div class="service-price">от 800 ₽</div>
                         <h3>Ремонт ходовой части</h3>
-                        <p>Замена амортизаторов, рычагов, сайлентблоков, сход-развал.</p>
+                        <p>Комплексная диагностика подвески на подъемнике. Замена стоек амортизаторов, сайлентблоков, рычагов, шаровых опор и регулировка развал-схождения.</p>
+                        <ul class="service-features">
+                            <li><i class="fa-solid fa-check"></i> Устранение стуков и люфтов</li>
+                            <li><i class="fa-solid fa-check"></i> Замена ступичных подшипников</li>
+                            <li><i class="fa-solid fa-check"></i> Высокоточный 3D сход-развал</li>
+                        </ul>
+                        <button class="btn-card" onclick="openModal('Ремонт ходовой части')">Записаться <i class="fa-solid fa-arrow-right"></i></button>
                     </div>
-                    <div class="card">
-                        <i class="fa-solid fa-oil-can"></i>
-                        <h3>Техническое обслуживание</h3>
-                        <p>Замена масла, фильтров, колодок и технических жидкостей.</p>
+
+                    <div class="service-card">
+                        <div class="service-icon-box">
+                            <i class="fa-solid fa-oil-can"></i>
+                        </div>
+                        <div class="service-price">от 900 ₽</div>
+                        <h3>Регулярное ТО и масла</h3>
+                        <p>Плановое сервисное обслуживание по регламенту производителя. Замена моторного масла, всех типов фильтров, свечей зажигания и технических жидкостей.</p>
+                        <ul class="service-features">
+                            <li><i class="fa-solid fa-check"></i> Сертифицированные оригинальные масла</li>
+                            <li><i class="fa-solid fa-check"></i> Замена масляного, салонного, воздушного фильтров</li>
+                            <li><i class="fa-solid fa-check"></i> Осмотр автомобиля по 35 пунктам бесплатно</li>
+                        </ul>
+                        <button class="btn-card" onclick="openModal('Техническое обслуживание (ТО)')">Записаться <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon-box">
+                            <i class="fa-solid fa-circle-stop"></i>
+                        </div>
+                        <div class="service-price">от 1 200 ₽</div>
+                        <h3>Тормозная система</h3>
+                        <p>Ваша безопасность превыше всего. Замена колодок, тормозных дисков, ревизия и смазка направляющих суппортов, аппаратная замена тормозной жидкости.</p>
+                        <ul class="service-features">
+                            <li><i class="fa-solid fa-check"></i> Замена дисков и колодок</li>
+                            <li><i class="fa-solid fa-check"></i> Переборка и восстановление суппортов</li>
+                            <li><i class="fa-solid fa-check"></i> Прокачка тормозов под давлением</li>
+                        </ul>
+                        <button class="btn-card" onclick="openModal('Тормозная система')">Записаться <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon-box">
+                            <i class="fa-solid fa-bolt-lightning"></i>
+                        </div>
+                        <div class="service-price">от 1 500 ₽</div>
+                        <h3>Автоэлектрика и кондиционеры</h3>
+                        <p>Поиск скрытых утечек тока, ремонт стартеров, генераторов, проводки, установка доп. оборудования, заправка и антибактериальная чистка автокондиционера.</p>
+                        <ul class="service-features">
+                            <li><i class="fa-solid fa-check"></i> Заправка фреоном R134a с проверкой вакуума</li>
+                            <li><i class="fa-solid fa-check"></i> Ремонт генераторов и стартеров</li>
+                            <li><i class="fa-solid fa-check"></i> Устранение обрывов и замыканий</li>
+                        </ul>
+                        <button class="btn-card" onclick="openModal('Автоэлектрика и кондиционеры')">Записаться <i class="fa-solid fa-arrow-right"></i></button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Advantages -->
+        <!-- Interactive Cost Calculator Section -->
+        <section id="calculator" class="calculator-section">
+            <div class="container">
+                <div class="calculator-box">
+                    <div class="calc-header">
+                        <span class="section-badge">КАЛЬКУЛЯТОР</span>
+                        <h2>Экспресс-расчет <span class="gradient-text">стоимости ремонта</span></h2>
+                        <p>Выберите класс вашего авто и нужные услуги для предварительного расчета с учетом скидки 10%</p>
+                    </div>
+
+                    <div class="calc-body">
+                        <!-- Step 1: Car Type -->
+                        <div class="calc-group">
+                            <label class="calc-label"><span class="step-num">1</span> Выберите тип автомобиля:</label>
+                            <div class="car-type-selector">
+                                <label class="car-option">
+                                    <input type="radio" name="carType" value="1.0" checked onchange="calculateTotal()">
+                                    <div class="car-box">
+                                        <i class="fa-solid fa-car-side"></i>
+                                        <span>Легковой / Седан</span>
+                                    </div>
+                                </label>
+                                <label class="car-option">
+                                    <input type="radio" name="carType" value="1.2" onchange="calculateTotal()">
+                                    <div class="car-box">
+                                        <i class="fa-solid fa-car"></i>
+                                        <span>Кроссовер / SUV</span>
+                                    </div>
+                                </label>
+                                <label class="car-option">
+                                    <input type="radio" name="carType" value="1.35" onchange="calculateTotal()">
+                                    <div class="car-box">
+                                        <i class="fa-solid fa-truck-pickup"></i>
+                                        <span>Внедорожник / Пикап</span>
+                                    </div>
+                                </label>
+                                <label class="car-option">
+                                    <input type="radio" name="carType" value="1.45" onchange="calculateTotal()">
+                                    <div class="car-box">
+                                        <i class="fa-solid fa-van-shuttle"></i>
+                                        <span>Коммерческий / Бус</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Services Multi-select -->
+                        <div class="calc-group">
+                            <label class="calc-label"><span class="step-num">2</span> Выберите необходимые услуги:</label>
+                            <div class="services-calc-grid">
+                                <label class="calc-checkbox-item">
+                                    <input type="checkbox" class="calc-service" value="1000" checked onchange="calculateTotal()">
+                                    <span class="checkbox-custom"></span>
+                                    <div class="service-name-box">
+                                        <span class="name">Компьютерная диагностика ЭБУ</span>
+                                        <span class="base-p">базовая цена: 1 000 ₽</span>
+                                    </div>
+                                </label>
+                                <label class="calc-checkbox-item">
+                                    <input type="checkbox" class="calc-service" value="1200" checked onchange="calculateTotal()">
+                                    <span class="checkbox-custom"></span>
+                                    <div class="service-name-box">
+                                        <span class="name">Замена моторного масла и фильтра</span>
+                                        <span class="base-p">базовая цена: 1 200 ₽</span>
+                                    </div>
+                                </label>
+                                <label class="calc-checkbox-item">
+                                    <input type="checkbox" class="calc-service" value="1400" onchange="calculateTotal()">
+                                    <span class="checkbox-custom"></span>
+                                    <div class="service-name-box">
+                                        <span class="name">Замена тормозных колодок (1 ось)</span>
+                                        <span class="base-p">базовая цена: 1 400 ₽</span>
+                                    </div>
+                                </label>
+                                <label class="calc-checkbox-item">
+                                    <input type="checkbox" class="calc-service" value="800" onchange="calculateTotal()">
+                                    <span class="checkbox-custom"></span>
+                                    <div class="service-name-box">
+                                        <span class="name">Диагностика подвески на подъемнике</span>
+                                        <span class="base-p">базовая цена: 800 ₽</span>
+                                    </div>
+                                </label>
+                                <label class="calc-checkbox-item">
+                                    <input type="checkbox" class="calc-service" value="2200" onchange="calculateTotal()">
+                                    <span class="checkbox-custom"></span>
+                                    <div class="service-name-box">
+                                        <span class="name">3D Сход-развал (2 оси)</span>
+                                        <span class="base-p">базовая цена: 2 200 ₽</span>
+                                    </div>
+                                </label>
+                                <label class="calc-checkbox-item">
+                                    <input type="checkbox" class="calc-service" value="2000" onchange="calculateTotal()">
+                                    <span class="checkbox-custom"></span>
+                                    <div class="service-name-box">
+                                        <span class="name">Заправка и диагностика автокондиционера</span>
+                                        <span class="base-p">базовая цена: 2 000 ₽</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Result Box -->
+                        <div class="calc-summary">
+                            <div class="calc-sum-info">
+                                <span class="sum-label">Ориентировочная стоимость работ:</span>
+                                <div class="sum-values">
+                                    <span class="sum-old" id="calcOldPrice">2 420 ₽</span>
+                                    <span class="sum-current" id="calcCurrentPrice">2 178 ₽</span>
+                                </div>
+                                <span class="calc-discount-badge"><i class="fa-solid fa-tag"></i> Скидка 10% применена</span>
+                            </div>
+                            <button class="btn-primary glow-btn btn-large" onclick="openModalWithCalc()">
+                                <span>Зафиксировать цену</span>
+                                <i class="fa-solid fa-check-double"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advantages Section -->
         <section id="advantages" class="advantages">
             <div class="container">
-                <h2 class="section-title">Почему <span>Apex Auto</span>?</h2>
-                <div class="features-wrapper">
-                    <div class="feature-item">
+                <div class="section-header">
+                    <span class="section-badge">ПРЕИМУЩЕСТВА</span>
+                    <h2 class="section-title">Почему автовладельцы <span class="gradient-text">доверяют RMK Service</span></h2>
+                    <p class="section-desc">Мы создали автосервис, в который приятно возвращаться и который уверенно рекомендуют друзьям</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
                         <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                        <div class="feature-text">
-                            <h4>Гарантия на ремонт</h4>
-                            <p>Мы даем официальную гарантию на все выполненные работы и установленные запчасти.</p>
-                        </div>
+                        <h3>Честная гарантия 12 месяцев</h3>
+                        <p>Официально фиксируем гарантию в заказ-наряде на все виды выполненных работ и установленные автозапчасти.</p>
                     </div>
-                    <div class="feature-item">
-                        <div class="feature-icon"><i class="fa-solid fa-stopwatch"></i></div>
-                        <div class="feature-text">
-                            <h4>Соблюдение сроков</h4>
-                            <p>Ценим ваше время. Отдаем готовый автомобиль точно в согласованное время.</p>
-                        </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                        <h3>Фиксированная смета</h3>
+                        <p>Стоимость работ согласуется до начала ремонта. Никаких «внезапных» доплат при получении автомобиля из сервиса.</p>
                     </div>
-                    <div class="feature-item">
-                        <div class="feature-icon"><i class="fa-solid fa-toolbox"></i></div>
-                        <div class="feature-text">
-                            <h4>Современное оборудование</h4>
-                            <p>Используем только профессиональный инструмент и дилерские сканеры.</p>
-                        </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-camera"></i></div>
+                        <h3>Фото и видео отчет</h3>
+                        <p>Отправляем в Telegram или WhatsApp фото изношенных деталей и процесс установки новых компонентов.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                        <h3>Собственный склад запчастей</h3>
+                        <p>В наличии более 5 000 ходовых позиций (оригинал и проверенные аналоги). Вам не нужно тратить дни на поиск деталей.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-clock"></i></div>
+                        <h3>Строго в оговоренный срок</h3>
+                        <p>Ценим ваше время. Принимаем по записи без очередей и отдаем готовый автомобиль точно к назначенному часу.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                        <h3>Комфортная зона ожидания</h3>
+                        <p>Уютные диваны, высокоскоростной Wi-Fi, свежесваренный зерновой кофе и экран с трансляцией из зоны ремонта.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Pricing -->
+        <!-- Workflow / 4 Steps -->
+        <section class="workflow-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">ПРОЦЕСС РАБОТЫ</span>
+                    <h2 class="section-title">Как проходит <span class="gradient-text">ремонт вашего авто</span></h2>
+                </div>
+
+                <div class="steps-timeline">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <div class="step-icon"><i class="fa-solid fa-calendar-day"></i></div>
+                        <h4>Запись на сервис</h4>
+                        <p>Оставляете заявку онлайн или по телефону. Выбираем удобный день и время без очередей.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <div class="step-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                        <h4>Диагностика и смета</h4>
+                        <p>Мастер проводит осмотр, определяет проблему и утверждает с вами фиксированную смету.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <div class="step-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                        <h4>Качественный ремонт</h4>
+                        <p>Проводим работы строго по техрегламенту, соблюдая моменты затяжки и технологию производителя.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">04</div>
+                        <div class="step-icon"><i class="fa-solid fa-key"></i></div>
+                        <h4>Выдача и гарантия</h4>
+                        <p>Демонстрируем результат, возвращаем старые запчасти, оформляем гарантийный заказ-наряд.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Table with Tabs -->
         <section id="pricing" class="pricing">
             <div class="container">
-                <h2 class="section-title">Ориентировочные <span>Цены</span></h2>
+                <div class="section-header">
+                    <span class="section-badge">СТОИМОСТЬ</span>
+                    <h2 class="section-title">Прозрачный <span class="gradient-text">прайс-лист</span></h2>
+                    <p class="section-desc">Базовые тарифы на основные работы. Точный расчет зависит от модели автомобиля и объема работ</p>
+                </div>
+
+                <!-- Tabs Navigation -->
+                <div class="pricing-tabs">
+                    <button class="tab-btn active" onclick="switchPriceTab('tab-popular')">Популярное</button>
+                    <button class="tab-btn" onclick="switchPriceTab('tab-engine')">Двигатель (ДВС)</button>
+                    <button class="tab-btn" onclick="switchPriceTab('tab-chassis')">Подвеска и рулевое</button>
+                    <button class="tab-btn" onclick="switchPriceTab('tab-brakes')">Тормозная система</button>
+                    <button class="tab-btn" onclick="switchPriceTab('tab-to')">ТО и жидкости</button>
+                </div>
+
                 <div class="pricing-table-wrapper">
-                    <table class="pricing-table">
+                    <!-- Tab: Popular -->
+                    <table class="pricing-table tab-content active" id="tab-popular">
                         <thead>
                             <tr>
-                                <th>Услуга</th>
+                                <th>Наименование работы</th>
+                                <th>Время</th>
                                 <th>Стоимость</th>
+                                <th>Действие</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Компьютерная диагностика авто</td>
-                                <td>от 1 000 ₽</td>
+                                <td>Компьютерная диагностика всех систем авто</td>
+                                <td>30 мин</td>
+                                <td class="price-val">от 1 000 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Диагностика ЭБУ')">Записаться</button></td>
                             </tr>
                             <tr>
-                                <td>Замена масла в ДВС (с фильтром)</td>
-                                <td>от 800 ₽</td>
+                                <td>Замена моторного масла и масляного фильтра</td>
+                                <td>40 мин</td>
+                                <td class="price-val">от 900 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена масла ДВС')">Записаться</button></td>
                             </tr>
                             <tr>
-                                <td>Замена тормозных колодок (ось)</td>
-                                <td>от 1 200 ₽</td>
+                                <td>Замена передних тормозных колодок</td>
+                                <td>45 мин</td>
+                                <td class="price-val">от 1 200 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена тормозных колодок')">Записаться</button></td>
                             </tr>
                             <tr>
-                                <td>Диагностика ходовой части</td>
-                                <td>от 500 ₽</td>
+                                <td>Комплексная диагностика ходовой части на подъемнике</td>
+                                <td>30 мин</td>
+                                <td class="price-val">от 600 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Диагностика ходовой')">Записаться</button></td>
                             </tr>
                             <tr>
-                                <td>Замена ремня ГРМ</td>
-                                <td>от 4 500 ₽</td>
+                                <td>Проверка и регулировка 3D сход-развала (1 ось / 2 оси)</td>
+                                <td>40 мин</td>
+                                <td class="price-val">от 1 800 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Сход-развал')">Записаться</button></td>
+                            </tr>
+                            <tr>
+                                <td>Заправка автокондиционера с вакуумированием</td>
+                                <td>40 мин</td>
+                                <td class="price-val">от 2 200 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Заправка кондиционера')">Записаться</button></td>
                             </tr>
                         </tbody>
                     </table>
-                    <p class="pricing-note">* Точная стоимость зависит от марки и модели автомобиля. Оставьте заявку для расчета.</p>
+
+                    <!-- Tab: Engine -->
+                    <table class="pricing-table tab-content" id="tab-engine">
+                        <thead>
+                            <tr>
+                                <th>Наименование работы</th>
+                                <th>Время</th>
+                                <th>Стоимость</th>
+                                <th>Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Замена ремня / цепи ГРМ</td>
+                                <td>от 3 ч</td>
+                                <td class="price-val">от 4 500 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена ГРМ')">Записаться</button></td>
+                            </tr>
+                            <tr>
+                                <td>Эндоскопия цилиндров двигателя (4 цилиндра)</td>
+                                <td>45 мин</td>
+                                <td class="price-val">от 1 800 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Эндоскопия ДВС')">Записаться</button></td>
+                            </tr>
+                            <tr>
+                                <td>Замена прокладки клапанной крышки</td>
+                                <td>1.5 ч</td>
+                                <td class="price-val">от 2 000 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена прокладки крышки')">Записаться</button></td>
+                            </tr>
+                            <tr>
+                                <td>Замена свечей зажигания (комплект 4 шт.)</td>
+                                <td>30 мин</td>
+                                <td class="price-val">от 800 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена свечей')">Записаться</button></td>
+                            </tr>
+                            <tr>
+                                <td>Капитальный ремонт двигателя (дефектовка + сборка)</td>
+                                <td>от 3 дней</td>
+                                <td class="price-val">от 35 000 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Капремонт двигателя')">Записаться</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Tab: Chassis -->
+                    <table class="pricing-table tab-content" id="tab-chassis">
+                        <thead>
+                            <tr>
+                                <th>Наименование работы</th>
+                                <th>Время</th>
+                                <th>Стоимость</th>
+                                <th>Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Замена амортизатора / стойки (1 шт.)</td>
+                                <td>1 ч</td>
+                                <td class="price-val">от 1 800 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена стойки амортизатора')">Записаться</button></td>
+                            </tr>
+                            <tr>
+                                <td>Замена рычага подвески в сборе</td>
+                                <td>1 ч</td>
+                                <td class="price-val">от 1 500 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена рычага')">Записаться</button></td>
+                            </tr>
+                            <tr>
+                                <td>Замена сайлентблоков рычагов (перепрессовка)</td>
+                                <td>1.5 ч</td>
+                                <td class="price-val">от 1 200 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена сайлентблоков')">Записаться</button></td>
+                            </tr>
+                            <tr>
+                                <td>Замена стойки стабилизатора (косточки)</td>
+                                <td>30 мин</td>
+                                <td class="price-val">от 700 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена стойки стаб.')">Записаться</button></td>
+                            </tr>
+                            <tr>
+                                <td>Замена ступичного подшипника</td>
+                                <td>1.5 ч</td>
+                                <td class="price-val">от 2 200 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена подшипника ступицы')">Записаться</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Tab: Brakes -->
+                    <table class="pricing-table tab-content" id="tab-brakes">
+                        <thead>
+                            <tr>
+                                <th>Наименование работы</th>
+                                <th>Время</th>
+                                <th>Стоимость</th>
+                                <th>Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Замена передних тормозных дисков + колодок</td>
+                                <td>1 ч</td>
+                                <td class="price-val">от 2 500 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена дисков и колодок')">Записаться</button></td>
+                            </tr>
+                            <tr>
+                                <td>Замена задних тормозных колодок (дисковые)</td>
+                                <td>45 мин</td>
+                                <td class="price-val">от 1 400 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена задних колодок')">Записаться</button></td>
+                            </tr>
+                            <tr>
+                                <td>Переборка / ревизия тормозного суппорта</td>
+                                <td>1 ч</td>
+                                <td class="price-val">от 1 800 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Ремонт суппорта')">Записаться</button></td>
+                            </tr>
+                            <tr>
+                                <td>Аппаратная замена тормозной жидкости с прокачкой</td>
+                                <td>40 мин</td>
+                                <td class="price-val">от 1 600 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена тормозной жидкости')">Записаться</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Tab: TO -->
+                    <table class="pricing-table tab-content" id="tab-to">
+                        <thead>
+                            <tr>
+                                <th>Наименование работы</th>
+                                <th>Время</th>
+                                <th>Стоимость</th>
+                                <th>Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Комплексное ТО (масло ДВС + 3 фильтра + осмотр)</td>
+                                <td>1.5 ч</td>
+                                <td class="price-val">от 2 400 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Комплексное ТО')">Записаться</button></td>
+                            </tr>
+                            <tr>
+                                <td>Замена воздушного и салонного фильтра</td>
+                                <td>20 мин</td>
+                                <td class="price-val">от 500 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена фильтров')">Записаться</button></td>
+                            </tr>
+                            <tr>
+                                <td>Замена охлаждающей жидкости (антифриза)</td>
+                                <td>45 мин</td>
+                                <td class="price-val">от 1 400 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена антифриза')">Записаться</button></td>
+                            </tr>
+                            <tr>
+                                <td>Замена масла в АКПП (частичная / аппаратная)</td>
+                                <td>1.5 ч</td>
+                                <td class="price-val">от 2 800 ₽</td>
+                                <td><button class="btn-table" onclick="openModal('Замена масла АКПП')">Записаться</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
 
-        <!-- Contact CTA -->
-        <section id="contact" class="contact-cta">
+        <!-- Reviews Section -->
+        <section id="reviews" class="reviews-section">
             <div class="container">
-                <div class="cta-box">
-                    <h2>Нужен срочный ремонт?</h2>
-                    <p>Оставьте заявку, и наш мастер свяжется с вами через 5 минут для консультации.</p>
-                    <div class="contact-details">
-                        <p><i class="fa-solid fa-user-tie"></i> Старший мастер: Алексей</p>
-                        <p><i class="fa-solid fa-phone"></i> +7 (999) 000-00-00</p>
-                        <p><i class="fa-solid fa-location-dot"></i> г. Москва, ул. Автомобильная, д. 12</p>
+                <div class="section-header">
+                    <span class="section-badge">ОТЗЫВЫ</span>
+                    <h2 class="section-title">Что говорят <span class="gradient-text">наши клиенты</span></h2>
+                    <p class="section-desc">Честные отзывы реальных автовладельцев из Яндекс Карт и 2ГИС</p>
+                </div>
+
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="client-info">
+                                <h4>Дмитрий Смирнов</h4>
+                                <span class="client-car"><i class="fa-solid fa-car"></i> BMW 5 серии (G30)</span>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="review-text">«Приехал в RMK Service с плавающей ошибкой по турбине и вибрацией на скорости. В двух других сервисах приговаривали турбину под замену. Ребята провели грамотную диагностику, нашли лопнувший патрубок интеркулера и заменили за пару часов. Сэкономили мне кучу денег! Очень доволен сервисом.»</p>
+                        <div class="review-footer">
+                            <span class="review-date">3 дня назад</span>
+                            <span class="verified-tag"><i class="fa-solid fa-circle-check"></i> Проверенный отзыв</span>
+                        </div>
                     </div>
-                    <button class="btn-primary btn-large" onclick="openModal()">Оставить заявку</button>
+
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="client-info">
+                                <h4>Александр Кузнецов</h4>
+                                <span class="client-car"><i class="fa-solid fa-car"></i> Toyota Camry 70</span>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="review-text">«Регулярно делаю здесь плановое ТО и обслуживание тормозов. Всегда всё вовремя, мастера опрятные, ремзона чистая. Перед началом работ выкатили смету, в процессе скидывали фото в телеграм. Старые запчасти аккуратно сложили в багажник в коробках. Так держать!»</p>
+                        <div class="review-footer">
+                            <span class="review-date">1 неделю назад</span>
+                            <span class="verified-tag"><i class="fa-solid fa-circle-check"></i> Проверенный отзыв</span>
+                        </div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="client-info">
+                                <h4>Михаил Белов</h4>
+                                <span class="client-car"><i class="fa-solid fa-car"></i> Volkswagen Tiguan 2.0</span>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="review-text">«Менял комплект цепи ГРМ и делал чистку впускных клапанов. Сделали очень качественно, мотор зашептал! Порадовало, что есть удобная зона ожидания с хорошим кофе, пока оформляли документы. Цены более чем адекватные для такого уровня обслуживания.»</p>
+                        <div class="review-footer">
+                            <span class="review-date">2 недели назад</span>
+                            <span class="verified-tag"><i class="fa-solid fa-circle-check"></i> Проверенный отзыв</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion Section -->
+        <section class="faq-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">FAQ</span>
+                    <h2 class="section-title">Часто задаваемые <span class="gradient-text">вопросы</span></h2>
+                </div>
+
+                <div class="faq-accordion">
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            <span>Можно ли присутствовать в ремонтной зоне во время работы?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Да, конечно! Мы работаем полностью открыто. Вы можете находиться в ремзоне с соблюдением правил техники безопасности (выдаем сигнальный жилет), либо наблюдать за процессом на мониторе из комфортной зоны ожидания.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            <span>Можно ли приехать со своими запчастями и расходниками?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Да, вы можете привезти свои детали. Мы также имеем собственный склад оригинальных и аналоговых запчастей с гарантией, зачастую по ценам ниже розничных магазинов.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            <span>Как фиксируется гарантия на выполненные работы?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>После завершения ремонта вам выдается официальный заказ-наряд с перечнем всех работ, установленных запчастей и печатью сервиса. Гарантия составляет до 12 месяцев или 20 000 км пробега.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            <span>Какие способы оплаты вы принимаете?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Принимаем любые удобные способы оплаты: наличные, банковские карты (МИР, Visa, Mastercard), оплату по QR-коду через СБП, а также безналичный расчет для юридических лиц с предоставлением всех закрывающих документов (УПД/акт).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Location CTA Section -->
+        <section id="contact" class="contact-cta">
+            <div class="container contact-grid">
+                <div class="contact-info-panel">
+                    <span class="section-badge">КОНТАКТЫ</span>
+                    <h2>Ждем вас в <span class="gradient-text">RMK Service</span></h2>
+                    <p class="panel-desc">Запишитесь на удобное время или приезжайте на бесплатный осмотр. Ответим на любые технические вопросы по вашему автомобилю.</p>
+
+                    <div class="contact-items-list">
+                        <div class="contact-item">
+                            <div class="c-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <span class="c-label">Телефон автосервиса</span>
+                                <a href="tel:+79990000000" class="c-val">+7 (999) 000-00-00</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="c-icon"><i class="fa-brands fa-telegram"></i></div>
+                            <div>
+                                <span class="c-label">Telegram-бот и онлайн-чат</span>
+                                <a href="https://t.me/" target="_blank" class="c-val">@rmk_service_bot</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="c-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <span class="c-label">Адрес техцентра</span>
+                                <span class="c-val">г. Москва, ул. Автомобильная, д. 12</span>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="c-icon"><i class="fa-solid fa-clock"></i></div>
+                            <div>
+                                <span class="c-label">График работы</span>
+                                <span class="c-val">Ежедневно: с 09:00 до 21:00 (без выходных)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Messenger quick links -->
+                    <div class="social-pills">
+                        <a href="https://t.me/" target="_blank" class="pill-btn tg"><i class="fa-brands fa-telegram"></i> Написать в Telegram</a>
+                        <a href="https://wa.me/" target="_blank" class="pill-btn wa"><i class="fa-brands fa-whatsapp"></i> Написать в WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Interactive Map / Contact Form Box -->
+                <div class="contact-form-panel">
+                    <div class="form-container-box">
+                        <h3>Записаться на ремонт</h3>
+                        <p>Оставьте номер, перезвоним за 5 минут и подберем удобное время</p>
+                        
+                        <form id="contactForm" onsubmit="handleMainSubmit(event)">
+                            <div class="form-group">
+                                <label>Ваше имя</label>
+                                <input type="text" id="contactName" placeholder="Иван" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Номер телефона</label>
+                                <input type="tel" id="contactPhone" placeholder="+7 (___) ___-__-__" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Марка и модель авто</label>
+                                <input type="text" id="contactCar" placeholder="Например, Skoda Octavia 2019">
+                            </div>
+                            <div class="form-group">
+                                <label>Что вас беспокоит?</label>
+                                <textarea id="contactProblem" rows="3" placeholder="Опишите проблему, например: стук спереди справа при торможении..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary btn-block glow-btn btn-large">
+                                <span>Отправить заявку мастеру</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer>
+    <!-- Footer -->
+    <footer class="footer">
         <div class="container footer-content">
-            <div class="logo"><img src="logo.svg" alt="Apex Auto Service"> <span class="logo-text">APEX<span>AUTO</span></span></div>
-            <p>&copy; 2026 Apex Auto Service. Все права защищены.</p>
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="logo.svg" alt="RMK Service">
+                    <span class="brand-name">RMK <span>SERVICE</span></span>
+                </a>
+                <p>Профессиональный сертифицированный техцентр полного цикла. Ремонт и обслуживание автомобилей всех марок.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Навигация</h4>
+                <a href="#services">Услуги</a>
+                <a href="#calculator">Калькулятор</a>
+                <a href="#advantages">Преимущества</a>
+                <a href="#pricing">Прайс-лист</a>
+                <a href="#reviews">Отзывы</a>
+                <a href="#contact">Контакты</a>
+            </div>
+
+            <div class="footer-contacts">
+                <h4>Контакты</h4>
+                <p><i class="fa-solid fa-phone"></i> +7 (999) 000-00-00</p>
+                <p><i class="fa-solid fa-location-dot"></i> Москва, ул. Автомобильная, 12</p>
+                <p><i class="fa-solid fa-envelope"></i> info@rmkservice.ru</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>&copy; 2026 RMK Service. Все права защищены.</p>
+                <p>Дизайн и разработка выполнены с акцентом на высокую конверсию и удобство клиентов.</p>
+            </div>
         </div>
     </footer>
 
-    <!-- Модальное окно записи -->
+    <!-- Universal Booking Modal -->
     <div class="modal-overlay" id="bookingModal">
         <div class="modal-content">
-            <span class="close-modal" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></span>
-            <h3>Запись на сервис</h3>
-            <p>Оставьте ваши контакты, и мы перезвоним для уточнения деталей.</p>
-            <form id="bookingForm" onsubmit="submitForm(event)">
-                <input type="text" id="name" placeholder="Ваше имя" required>
-                <input type="tel" id="phone" placeholder="Ваш телефон" required>
-                <input type="text" id="car" placeholder="Марка и модель авто">
-                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Отправить заявку</button>
+            <button class="close-modal" onclick="closeModal()" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <div class="modal-badge"><i class="fa-solid fa-bolt"></i> Онлайн-запись</div>
+                <h3 id="modalTitle">Запись на сервис</h3>
+                <p id="modalDesc">Заполните форму, и мы перезвоним в течение 5 минут для подтверждения времени.</p>
+            </div>
+            <form id="modalForm" onsubmit="handleModalSubmit(event)">
+                <input type="hidden" id="modalServiceType" value="Общая запись">
+                <div class="form-group">
+                    <label>Ваше имя</label>
+                    <input type="text" id="modalName" placeholder="Как к вам обращаться?" required>
+                </div>
+                <div class="form-group">
+                    <label>Номер телефона</label>
+                    <input type="tel" id="modalPhone" placeholder="+7 (___) ___-__-__" required>
+                </div>
+                <div class="form-group">
+                    <label>Марка и модель автомобиля</label>
+                    <input type="text" id="modalCar" placeholder="Например: Toyota RAV4 2021">
+                </div>
+                <button type="submit" class="btn-primary btn-block glow-btn btn-large" style="margin-top: 15px;">
+                    <span>Подтвердить запись</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
             </form>
+        </div>
+    </div>
+
+    <!-- Floating Mobile Action Bar (for Smartphones) -->
+    <div class="mobile-floating-bar">
+        <a href="tel:+79990000000" class="float-btn call-btn">
+            <i class="fa-solid fa-phone"></i> Позвонить
+        </a>
+        <button class="float-btn book-btn" onclick="openModal('Быстрая запись с телефона')">
+            <i class="fa-solid fa-calendar-check"></i> Записаться
+        </button>
+    </div>
+
+    <!-- Toast Notification for Form Submissions -->
+    <div class="toast" id="toastNotification">
+        <i class="fa-solid fa-circle-check"></i>
+        <div>
+            <div class="toast-title">Заявка принята!</div>
+            <div class="toast-msg">Мастер свяжется с вами в течение 5 минут.</div>
         </div>
     </div>
 
