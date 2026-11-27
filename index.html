@@ -2,9 +2,12 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>RMK Service | Профессиональный Автосервис и Ремонт Автомобилей</title>
     <meta name="description" content="Автосервис RMK Service: качественный ремонт, диагностика и ТО автомобилей в Москве. Честные цены, дилерское оборудование, официальная гарантия 1 год.">
+    <meta name="theme-color" content="#07090e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     
     <!-- Google Fonts: Montserrat & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,10 +24,12 @@
     <!-- Top Alert / Promotion Bar -->
     <div class="top-announcement">
         <div class="container announcement-content">
-            <span class="badge-accent">АКЦИЯ</span>
-            <p>Бесплатная диагностика подвески при любом ремонте до конца месяца! <a href="#calculator">Рассчитать скидку &rarr;</a></p>
+            <div class="announcement-left">
+                <span class="badge-accent">АКЦИЯ</span>
+                <span class="promo-text">Бесплатная диагностика подвески при любом ремонте до конца месяца!</span>
+            </div>
             <div class="status-indicator">
-                <span class="pulse-dot"></span> Сейчас открыты до 21:00
+                <span class="pulse-dot"></span> Открыты до 21:00
             </div>
         </div>
     </div>
@@ -64,22 +69,51 @@
             </div>
 
             <!-- Hamburger Button -->
-            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Меню">
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Открыть меню">
                 <i class="fa-solid fa-bars-staggered"></i>
             </button>
         </div>
 
+        <!-- Mobile Drawer Backdrop -->
+        <div class="mobile-nav-backdrop" id="mobileNavBackdrop" onclick="toggleMobileMenu()"></div>
+
         <!-- Mobile Drawer Navigation -->
         <div class="mobile-nav" id="mobileNav">
-            <a href="#services" onclick="toggleMobileMenu()"><i class="fa-solid fa-wrench"></i> Наши услуги</a>
-            <a href="#calculator" onclick="toggleMobileMenu()"><i class="fa-solid fa-calculator"></i> Экспресс-расчет стоимости</a>
-            <a href="#advantages" onclick="toggleMobileMenu()"><i class="fa-solid fa-shield-halved"></i> Преимущества RMK</a>
-            <a href="#pricing" onclick="toggleMobileMenu()"><i class="fa-solid fa-tags"></i> Прайс-лист на работы</a>
-            <a href="#reviews" onclick="toggleMobileMenu()"><i class="fa-solid fa-star"></i> Отзывы клиентов</a>
-            <a href="#contact" onclick="toggleMobileMenu()"><i class="fa-solid fa-location-dot"></i> Контакты и адрес</a>
-            <div class="mobile-nav-cta">
-                <button class="btn-primary" onclick="toggleMobileMenu(); openModal('Запись из меню')">Записаться на ремонт</button>
-                <a href="tel:+79990000000" class="btn-outline"><i class="fa-solid fa-phone"></i> +7 (999) 000-00-00</a>
+            <div class="mobile-nav-header">
+                <div class="logo">
+                    <img src="logo.svg" alt="RMK Service" class="logo-img">
+                    <span class="brand-name">RMK <span>SERVICE</span></span>
+                </div>
+                <button class="mobile-nav-close" onclick="toggleMobileMenu()" aria-label="Закрыть меню">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="mobile-nav-menu">
+                <a href="#services" onclick="toggleMobileMenu()"><i class="fa-solid fa-wrench"></i> <span>Наши услуги</span> <i class="fa-solid fa-chevron-right arrow"></i></a>
+                <a href="#calculator" onclick="toggleMobileMenu()"><i class="fa-solid fa-calculator"></i> <span>Калькулятор стоимости</span> <i class="fa-solid fa-chevron-right arrow"></i></a>
+                <a href="#advantages" onclick="toggleMobileMenu()"><i class="fa-solid fa-shield-halved"></i> <span>Преимущества RMK</span> <i class="fa-solid fa-chevron-right arrow"></i></a>
+                <a href="#pricing" onclick="toggleMobileMenu()"><i class="fa-solid fa-tags"></i> <span>Прайс-лист на работы</span> <i class="fa-solid fa-chevron-right arrow"></i></a>
+                <a href="#reviews" onclick="toggleMobileMenu()"><i class="fa-solid fa-star"></i> <span>Отзывы клиентов</span> <i class="fa-solid fa-chevron-right arrow"></i></a>
+                <a href="#contact" onclick="toggleMobileMenu()"><i class="fa-solid fa-location-dot"></i> <span>Контакты и схема проезда</span> <i class="fa-solid fa-chevron-right arrow"></i></a>
+            </div>
+
+            <div class="mobile-nav-footer">
+                <a href="tel:+79990000000" class="mobile-phone-link">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <div class="m-phone">+7 (999) 000-00-00</div>
+                        <div class="m-hint">Звонок бесплатный • с 09:00 до 21:00</div>
+                    </div>
+                </a>
+                <div class="mobile-social-row">
+                    <a href="https://t.me/" target="_blank" class="m-social-btn tg"><i class="fa-brands fa-telegram"></i> Telegram</a>
+                    <a href="https://wa.me/" target="_blank" class="m-social-btn wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                </div>
+                <button class="btn-primary btn-block glow-btn" onclick="toggleMobileMenu(); openModal('Запись из меню')">
+                    <span>Записаться на ремонт</span>
+                    <i class="fa-solid fa-calendar-check"></i>
+                </button>
             </div>
         </div>
     </header>
@@ -190,10 +224,12 @@
 
                 <div class="services-grid">
                     <div class="service-card">
-                        <div class="service-icon-box">
-                            <i class="fa-solid fa-laptop-code"></i>
+                        <div class="service-card-top">
+                            <div class="service-icon-box">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <div class="service-price">от 1 000 ₽</div>
                         </div>
-                        <div class="service-price">от 1 000 ₽</div>
                         <h3>Компьютерная диагностика</h3>
                         <p>Полное сканирование электронных блоков (ЭБУ), адаптация датчиков, чтение реальных параметров и сброс ошибок дилерскими сканерами.</p>
                         <ul class="service-features">
@@ -206,10 +242,12 @@
 
                     <div class="service-card featured">
                         <div class="card-ribbon">ПОПУЛЯРНО</div>
-                        <div class="service-icon-box">
-                            <i class="fa-solid fa-gears"></i>
+                        <div class="service-card-top">
+                            <div class="service-icon-box">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <div class="service-price">от 3 500 ₽</div>
                         </div>
-                        <div class="service-price">от 3 500 ₽</div>
                         <h3>Ремонт двигателя (ДВС)</h3>
                         <p>От плановой замены ремней и цепей ГРМ, сальников и маслосъемных колпачков до полноценного капитального ремонта бензиновых и дизельных моторов.</p>
                         <ul class="service-features">
@@ -221,10 +259,12 @@
                     </div>
 
                     <div class="service-card">
-                        <div class="service-icon-box">
-                            <i class="fa-solid fa-car-tunnel"></i>
+                        <div class="service-card-top">
+                            <div class="service-icon-box">
+                                <i class="fa-solid fa-car-tunnel"></i>
+                            </div>
+                            <div class="service-price">от 800 ₽</div>
                         </div>
-                        <div class="service-price">от 800 ₽</div>
                         <h3>Ремонт ходовой части</h3>
                         <p>Комплексная диагностика подвески на подъемнике. Замена стоек амортизаторов, сайлентблоков, рычагов, шаровых опор и регулировка развал-схождения.</p>
                         <ul class="service-features">
@@ -236,10 +276,12 @@
                     </div>
 
                     <div class="service-card">
-                        <div class="service-icon-box">
-                            <i class="fa-solid fa-oil-can"></i>
+                        <div class="service-card-top">
+                            <div class="service-icon-box">
+                                <i class="fa-solid fa-oil-can"></i>
+                            </div>
+                            <div class="service-price">от 900 ₽</div>
                         </div>
-                        <div class="service-price">от 900 ₽</div>
                         <h3>Регулярное ТО и масла</h3>
                         <p>Плановое сервисное обслуживание по регламенту производителя. Замена моторного масла, всех типов фильтров, свечей зажигания и технических жидкостей.</p>
                         <ul class="service-features">
@@ -251,10 +293,12 @@
                     </div>
 
                     <div class="service-card">
-                        <div class="service-icon-box">
-                            <i class="fa-solid fa-circle-stop"></i>
+                        <div class="service-card-top">
+                            <div class="service-icon-box">
+                                <i class="fa-solid fa-circle-stop"></i>
+                            </div>
+                            <div class="service-price">от 1 200 ₽</div>
                         </div>
-                        <div class="service-price">от 1 200 ₽</div>
                         <h3>Тормозная система</h3>
                         <p>Ваша безопасность превыше всего. Замена колодок, тормозных дисков, ревизия и смазка направляющих суппортов, аппаратная замена тормозной жидкости.</p>
                         <ul class="service-features">
@@ -266,10 +310,12 @@
                     </div>
 
                     <div class="service-card">
-                        <div class="service-icon-box">
-                            <i class="fa-solid fa-bolt-lightning"></i>
+                        <div class="service-card-top">
+                            <div class="service-icon-box">
+                                <i class="fa-solid fa-bolt-lightning"></i>
+                            </div>
+                            <div class="service-price">от 1 500 ₽</div>
                         </div>
-                        <div class="service-price">от 1 500 ₽</div>
                         <h3>Автоэлектрика и кондиционеры</h3>
                         <p>Поиск скрытых утечек тока, ремонт стартеров, генераторов, проводки, установка доп. оборудования, заправка и антибактериальная чистка автокондиционера.</p>
                         <ul class="service-features">
@@ -522,38 +568,38 @@
                         <tbody>
                             <tr>
                                 <td>Компьютерная диагностика всех систем авто</td>
-                                <td>30 мин</td>
-                                <td class="price-val">от 1 000 ₽</td>
+                                <td data-label="Время работы:">30 мин</td>
+                                <td data-label="Стоимость:" class="price-val">от 1 000 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Диагностика ЭБУ')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Замена моторного масла и масляного фильтра</td>
-                                <td>40 мин</td>
-                                <td class="price-val">от 900 ₽</td>
+                                <td data-label="Время работы:">40 мин</td>
+                                <td data-label="Стоимость:" class="price-val">от 900 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена масла ДВС')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Замена передних тормозных колодок</td>
-                                <td>45 мин</td>
-                                <td class="price-val">от 1 200 ₽</td>
+                                <td data-label="Время работы:">45 мин</td>
+                                <td data-label="Стоимость:" class="price-val">от 1 200 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена тормозных колодок')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Комплексная диагностика ходовой части на подъемнике</td>
-                                <td>30 мин</td>
-                                <td class="price-val">от 600 ₽</td>
+                                <td data-label="Время работы:">30 мин</td>
+                                <td data-label="Стоимость:" class="price-val">от 600 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Диагностика ходовой')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Проверка и регулировка 3D сход-развала (1 ось / 2 оси)</td>
-                                <td>40 мин</td>
-                                <td class="price-val">от 1 800 ₽</td>
+                                <td data-label="Время работы:">40 мин</td>
+                                <td data-label="Стоимость:" class="price-val">от 1 800 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Сход-развал')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Заправка автокондиционера с вакуумированием</td>
-                                <td>40 мин</td>
-                                <td class="price-val">от 2 200 ₽</td>
+                                <td data-label="Время работы:">40 мин</td>
+                                <td data-label="Стоимость:" class="price-val">от 2 200 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Заправка кондиционера')">Записаться</button></td>
                             </tr>
                         </tbody>
@@ -572,32 +618,32 @@
                         <tbody>
                             <tr>
                                 <td>Замена ремня / цепи ГРМ</td>
-                                <td>от 3 ч</td>
-                                <td class="price-val">от 4 500 ₽</td>
+                                <td data-label="Время работы:">от 3 ч</td>
+                                <td data-label="Стоимость:" class="price-val">от 4 500 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена ГРМ')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Эндоскопия цилиндров двигателя (4 цилиндра)</td>
-                                <td>45 мин</td>
-                                <td class="price-val">от 1 800 ₽</td>
+                                <td data-label="Время работы:">45 мин</td>
+                                <td data-label="Стоимость:" class="price-val">от 1 800 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Эндоскопия ДВС')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Замена прокладки клапанной крышки</td>
-                                <td>1.5 ч</td>
-                                <td class="price-val">от 2 000 ₽</td>
+                                <td data-label="Время работы:">1.5 ч</td>
+                                <td data-label="Стоимость:" class="price-val">от 2 000 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена прокладки крышки')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Замена свечей зажигания (комплект 4 шт.)</td>
-                                <td>30 мин</td>
-                                <td class="price-val">от 800 ₽</td>
+                                <td data-label="Время работы:">30 мин</td>
+                                <td data-label="Стоимость:" class="price-val">от 800 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена свечей')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Капитальный ремонт двигателя (дефектовка + сборка)</td>
-                                <td>от 3 дней</td>
-                                <td class="price-val">от 35 000 ₽</td>
+                                <td data-label="Время работы:">от 3 дней</td>
+                                <td data-label="Стоимость:" class="price-val">от 35 000 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Капремонт двигателя')">Записаться</button></td>
                             </tr>
                         </tbody>
@@ -616,32 +662,32 @@
                         <tbody>
                             <tr>
                                 <td>Замена амортизатора / стойки (1 шт.)</td>
-                                <td>1 ч</td>
-                                <td class="price-val">от 1 800 ₽</td>
+                                <td data-label="Время работы:">1 ч</td>
+                                <td data-label="Стоимость:" class="price-val">от 1 800 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена стойки амортизатора')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Замена рычага подвески в сборе</td>
-                                <td>1 ч</td>
-                                <td class="price-val">от 1 500 ₽</td>
+                                <td data-label="Время работы:">1 ч</td>
+                                <td data-label="Стоимость:" class="price-val">от 1 500 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена рычага')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Замена сайлентблоков рычагов (перепрессовка)</td>
-                                <td>1.5 ч</td>
-                                <td class="price-val">от 1 200 ₽</td>
+                                <td data-label="Время работы:">1.5 ч</td>
+                                <td data-label="Стоимость:" class="price-val">от 1 200 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена сайлентблоков')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Замена стойки стабилизатора (косточки)</td>
-                                <td>30 мин</td>
-                                <td class="price-val">от 700 ₽</td>
+                                <td data-label="Время работы:">30 мин</td>
+                                <td data-label="Стоимость:" class="price-val">от 700 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена стойки стаб.')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Замена ступичного подшипника</td>
-                                <td>1.5 ч</td>
-                                <td class="price-val">от 2 200 ₽</td>
+                                <td data-label="Время работы:">1.5 ч</td>
+                                <td data-label="Стоимость:" class="price-val">от 2 200 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена подшипника ступицы')">Записаться</button></td>
                             </tr>
                         </tbody>
@@ -660,26 +706,26 @@
                         <tbody>
                             <tr>
                                 <td>Замена передних тормозных дисков + колодок</td>
-                                <td>1 ч</td>
-                                <td class="price-val">от 2 500 ₽</td>
+                                <td data-label="Время работы:">1 ч</td>
+                                <td data-label="Стоимость:" class="price-val">от 2 500 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена дисков и колодок')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Замена задних тормозных колодок (дисковые)</td>
-                                <td>45 мин</td>
-                                <td class="price-val">от 1 400 ₽</td>
+                                <td data-label="Время работы:">45 мин</td>
+                                <td data-label="Стоимость:" class="price-val">от 1 400 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена задних колодок')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Переборка / ревизия тормозного суппорта</td>
-                                <td>1 ч</td>
-                                <td class="price-val">от 1 800 ₽</td>
+                                <td data-label="Время работы:">1 ч</td>
+                                <td data-label="Стоимость:" class="price-val">от 1 800 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Ремонт суппорта')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Аппаратная замена тормозной жидкости с прокачкой</td>
-                                <td>40 мин</td>
-                                <td class="price-val">от 1 600 ₽</td>
+                                <td data-label="Время работы:">40 мин</td>
+                                <td data-label="Стоимость:" class="price-val">от 1 600 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена тормозной жидкости')">Записаться</button></td>
                             </tr>
                         </tbody>
@@ -698,26 +744,26 @@
                         <tbody>
                             <tr>
                                 <td>Комплексное ТО (масло ДВС + 3 фильтра + осмотр)</td>
-                                <td>1.5 ч</td>
-                                <td class="price-val">от 2 400 ₽</td>
+                                <td data-label="Время работы:">1.5 ч</td>
+                                <td data-label="Стоимость:" class="price-val">от 2 400 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Комплексное ТО')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Замена воздушного и салонного фильтра</td>
-                                <td>20 мин</td>
-                                <td class="price-val">от 500 ₽</td>
+                                <td data-label="Время работы:">20 мин</td>
+                                <td data-label="Стоимость:" class="price-val">от 500 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена фильтров')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Замена охлаждающей жидкости (антифриза)</td>
-                                <td>45 мин</td>
-                                <td class="price-val">от 1 400 ₽</td>
+                                <td data-label="Время работы:">45 мин</td>
+                                <td data-label="Стоимость:" class="price-val">от 1 400 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена антифриза')">Записаться</button></td>
                             </tr>
                             <tr>
                                 <td>Замена масла в АКПП (частичная / аппаратная)</td>
-                                <td>1.5 ч</td>
-                                <td class="price-val">от 2 800 ₽</td>
+                                <td data-label="Время работы:">1.5 ч</td>
+                                <td data-label="Стоимость:" class="price-val">от 2 800 ₽</td>
                                 <td><button class="btn-table" onclick="openModal('Замена масла АКПП')">Записаться</button></td>
                             </tr>
                         </tbody>
@@ -968,14 +1014,15 @@
         <div class="footer-bottom">
             <div class="container footer-bottom-inner">
                 <p>&copy; 2026 RMK Service. Все права защищены.</p>
-                <p>Дизайн и разработка выполнены с акцентом на высокую конверсию и удобство клиентов.</p>
+                <p>Дизайн и разработка оптимизированы для смартфонов и ПК.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Universal Booking Modal -->
+    <!-- Universal Booking Modal / Bottom Sheet on Mobile -->
     <div class="modal-overlay" id="bookingModal">
         <div class="modal-content">
+            <div class="modal-drag-handle"></div>
             <button class="close-modal" onclick="closeModal()" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
             <div class="modal-header">
                 <div class="modal-badge"><i class="fa-solid fa-bolt"></i> Онлайн-запись</div>
@@ -1007,11 +1054,14 @@
     <!-- Floating Mobile Action Bar (for Smartphones) -->
     <div class="mobile-floating-bar">
         <a href="tel:+79990000000" class="float-btn call-btn">
-            <i class="fa-solid fa-phone"></i> Позвонить
+            <i class="fa-solid fa-phone"></i> <span>Звонок</span>
         </a>
-        <button class="float-btn book-btn" onclick="openModal('Быстрая запись с телефона')">
-            <i class="fa-solid fa-calendar-check"></i> Записаться
+        <button class="float-btn book-btn" onclick="openModal('Быстрая запись со смартфона')">
+            <i class="fa-solid fa-calendar-check"></i> <span>Записаться</span>
         </button>
+        <a href="https://t.me/" target="_blank" class="float-btn tg-btn">
+            <i class="fa-brands fa-telegram"></i> <span>Чат</span>
+        </a>
     </div>
 
     <!-- Toast Notification for Form Submissions -->

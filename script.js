@@ -1,45 +1,58 @@
 // ==========================================================================
-// RMK SERVICE — INTERACTIVE SCRIPTS & CALCULATOR
+// RMK SERVICE — INTERACTIVE SCRIPTS & MOBILE OPTIMIZATIONS
 // ==========================================================================
 
-// 1. Mobile Menu Toggle
+// 1. Mobile Menu / Drawer Controller
 const mobileNav = document.getElementById('mobileNav');
+const mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
 const mobileMenuBtn = document.querySelector('.mobile-menu-btn i');
 
 function toggleMobileMenu() {
-    mobileNav.classList.toggle('active');
-    if (mobileNav.classList.contains('active')) {
-        mobileMenuBtn.classList.remove('fa-bars-staggered');
-        mobileMenuBtn.classList.add('fa-xmark');
+    const isActive = mobileNav.classList.contains('active');
+    
+    if (isActive) {
+        mobileNav.classList.remove('active');
+        if (mobileNavBackdrop) mobileNavBackdrop.classList.remove('active');
+        document.body.style.overflow = '';
+        if (mobileMenuBtn) {
+            mobileMenuBtn.classList.remove('fa-xmark');
+            mobileMenuBtn.classList.add('fa-bars-staggered');
+        }
     } else {
-        mobileMenuBtn.classList.remove('fa-xmark');
-        mobileMenuBtn.classList.add('fa-bars-staggered');
+        mobileNav.classList.add('active');
+        if (mobileNavBackdrop) mobileNavBackdrop.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Lock background scroll on mobile
+        if (mobileMenuBtn) {
+            mobileMenuBtn.classList.remove('fa-bars-staggered');
+            mobileMenuBtn.classList.add('fa-xmark');
+        }
     }
 }
 
 // 2. Header Scroll Effect
 window.addEventListener('scroll', () => {
     const header = document.getElementById('header');
-    if (window.scrollY > 40) {
+    if (!header) return;
+    if (window.scrollY > 30) {
         header.style.background = 'rgba(7, 9, 14, 0.96)';
-        header.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.5)';
+        header.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.6)';
     } else {
         header.style.background = 'rgba(7, 9, 14, 0.85)';
         header.style.boxShadow = 'none';
     }
 });
 
-// 3. Smooth Scroll with Header Offset
+// 3. Smooth Scroll with Header Offset for Anchors
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
         const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
+        if (targetId === '#' || targetId === '') return;
         
         const targetElement = document.querySelector(targetId);
         if (targetElement) {
             e.preventDefault();
-            const headerHeight = document.getElementById('header').offsetHeight;
-            const topPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+            const headerHeight = document.getElementById('header') ? document.getElementById('header').offsetHeight : 80;
+            const topPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight - 10;
             
             window.scrollTo({
                 top: topPosition,
@@ -76,13 +89,13 @@ function calculateTotal() {
     };
 }
 
-// Initial calculation on load
+// Initial calculation & phone masks on load
 document.addEventListener('DOMContentLoaded', () => {
     calculateTotal();
     initPhoneMasks();
 });
 
-// 5. Universal Modal Manager
+// 5. Universal Modal Manager (Desktop Dialog / Mobile Bottom Sheet)
 const modal = document.getElementById('bookingModal');
 const modalTitle = document.getElementById('modalTitle');
 const modalDesc = document.getElementById('modalDesc');
@@ -92,24 +105,24 @@ function openModal(serviceTitle = 'Запись на сервис') {
     if (modalTitle) modalTitle.textContent = serviceTitle;
     if (modalServiceType) modalServiceType.value = serviceTitle;
     if (modalDesc) {
-        modalDesc.textContent = `Заполните форму для услуги «${serviceTitle}». Мастер свяжется с вами в течение 5 минут.`;
+        modalDesc.textContent = `Заполните контакты для услуги «${serviceTitle}». Мастер свяжется с вами в течение 5 минут.`;
     }
-    modal.classList.add('active');
+    if (modal) modal.classList.add('active');
     document.body.style.overflow = 'hidden';
 }
 
 function openModalWithCalc() {
     const calcResult = calculateTotal();
-    const serviceName = `Расчет калькулятора (~${calcResult.total.toLocaleString('ru-RU')} ₽)`;
+    const serviceName = `Экспресс-расчет (~${calcResult.total.toLocaleString('ru-RU')} ₽)`;
     openModal(serviceName);
 }
 
 function closeModal() {
-    modal.classList.remove('active');
+    if (modal) modal.classList.remove('active');
     document.body.style.overflow = '';
 }
 
-// Close on background click
+// Close modal on background click
 if (modal) {
     modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
@@ -118,8 +131,9 @@ if (modal) {
 
 // Close on Escape key
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
-        closeModal();
+    if (e.key === 'Escape') {
+        if (modal && modal.classList.contains('active')) closeModal();
+        if (mobileNav && mobileNav.classList.contains('active')) toggleMobileMenu();
     }
 });
 
@@ -132,14 +146,16 @@ function switchPriceTab(tabId) {
     if (activeTab) activeTab.classList.add('active');
 
     // Set button active
-    const clickedBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick').includes(tabId));
+    const clickedBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => {
+        const attr = b.getAttribute('onclick');
+        return attr && attr.includes(tabId);
+    });
     if (clickedBtn) clickedBtn.classList.add('active');
 }
 
 // 7. FAQ Accordion Toggle
 function toggleFaq(item) {
     const isActive = item.classList.contains('active');
-    // Close all other items
     document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
     if (!isActive) {
         item.classList.add('active');
@@ -201,7 +217,7 @@ function handleFormSubmitGeneric(e, formId) {
             submitBtn.innerHTML = originalContent;
             submitBtn.style.background = '';
             submitBtn.disabled = false;
-            if (modal.classList.contains('active')) {
+            if (modal && modal.classList.contains('active')) {
                 closeModal();
             }
         }, 1600);
