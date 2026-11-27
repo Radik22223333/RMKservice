@@ -1,5 +1,5 @@
 // ==========================================================================
-// RMK SERVICE — INTERACTIVE SCRIPTS & MOBILE OPTIMIZATIONS
+// VORTEX MOTORS ATELIER — INTERACTIVE SCRIPTS & MOBILE OPTIMIZATIONS
 // ==========================================================================
 
 // 1. Mobile Menu / Drawer Controller
@@ -210,7 +210,7 @@ function handleFormSubmitGeneric(e, formId) {
         submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Успешно!</span>';
         submitBtn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
 
-        showToast('Заявка успешно отправлена!', 'Мастер RMK Service перезвонит в течение 5 минут.');
+        showToast('Заявка успешно отправлена!', 'Персональный инженер VORTEX MOTORS свяжется с вами в течение 5 минут.');
 
         setTimeout(() => {
             form.reset();
